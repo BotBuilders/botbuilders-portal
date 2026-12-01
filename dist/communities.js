@@ -1,6 +1,6 @@
-window.BB_VERSION = '1.0.23 · 2026-12-02';
-window.BB_BUILDS = Object.assign(window.BB_BUILDS || {}, { communities: '1.0.23 · 2026-12-02' });
-window.BB_CDN = 'https://cdn.jsdelivr.net/gh/BotBuilders/botbuilders-portal@v1.0.23/dist';
+window.BB_VERSION = '1.0.24 · 2026-12-02';
+window.BB_BUILDS = Object.assign(window.BB_BUILDS || {}, { communities: '1.0.24 · 2026-12-02' });
+window.BB_CDN = 'https://cdn.jsdelivr.net/gh/BotBuilders/botbuilders-portal@v1.0.24/dist';
 /* botbuilders-portal · communities.js · built from src/communities.js (3 script blocks) */
 
 /* ── block 1 ── */
