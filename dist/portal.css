@@ -1,4 +1,4 @@
-/* BB_VERSION 1.0.22 · 2026-11-26 · botbuilders-portal · portal.css */
+/* BB_VERSION 1.0.22 · 2026-12-02 · botbuilders-portal · portal.css */
 
 /* ═══════════════════════════════════════════════════════════════════════
    BOTBUILDERS PORTAL — CUSTOM CSS
@@ -839,6 +839,12 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+#bb-accel .bb-acc-status {        /* Consulting Status with no dates yet */
+  font-size: 15px;
+  font-weight: 700;
+  color: #004eeb;
+  line-height: 1.35;
+}
 #bb-accel .bb-acc-more {
   display: inline-flex;
   align-items: center;
@@ -1024,7 +1030,8 @@
   gap: 8px;
 }
 #bb-help-col > #bb-plan-card .bb-plan-tile { padding: 7px 12px; }
-#bb-help-col > #bb-plan-card .bb-plan-value { font-size: 17px; }
+#bb-help-col > #bb-plan-card .bb-plan-value { font-size: 14px; font-weight: 600; }
+#bb-help-col > #bb-plan-card .bb-plan-unit { font-size: 12px; }
 
 
 /* ═══ 6d. ROADMAP PAGE (/dashboard?view=roadmap) ═══════════════════════

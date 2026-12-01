@@ -657,10 +657,11 @@
       const grid = el("div", "bb-acc-grid");
 
       // "View details" -> the matching roadmap section (only with a roadmap link)
-      const details = (c, key) => {
+      // key = null -> the general roadmap (top of the page)
+      const details = (c, key, text) => {
         if (!roadmapLink()) return;
-        const href = roadmapAt(key);
-        const v = el("a", "bb-acc-more", "View details");
+        const href = key ? roadmapAt(key) : ROADMAP_PATH;
+        const v = el("a", "bb-acc-more", text || "View details");
         v.href = href;
         v.addEventListener("click", e => {
           if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -671,17 +672,23 @@
         c.appendChild(v);
       };
       // Order: Consulting Status · Systems Progress · Your Current MIT
-      if (start && end && end > start){
-        const DAY = 864e5, now = Date.now();
-        const pct = Math.max(0, Math.min(100, (now - start) / (end - start) * 100));
-        const left = Math.max(0, Math.ceil((end - now) / (7 * DAY)));
+      // Consulting Status always shows; without start/end dates it reads "Onboarding".
+      {
         const c = el("div", "bb-acc-item");
         const top = el("div", "bb-acc-row"); top.appendChild(label("appointments", "Consulting Status", ACCEL_TIPS.consulting));
-        top.appendChild(el("span", "bb-acc-pct", Math.round(pct) + "%")); c.appendChild(top);
-        c.appendChild(bar(pct));
-        const endTxt = end.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-        c.appendChild(el("div", "bb-acc-cap", (left ? left + (left === 1 ? " week" : " weeks") + " left" : "Completed") + " · ends " + endTxt));
-        details(c, "consulting");
+        if (start && end && end > start){
+          const DAY = 864e5, now = Date.now();
+          const pct = Math.max(0, Math.min(100, (now - start) / (end - start) * 100));
+          const left = Math.max(0, Math.ceil((end - now) / (7 * DAY)));
+          top.appendChild(el("span", "bb-acc-pct", Math.round(pct) + "%")); c.appendChild(top);
+          c.appendChild(bar(pct));
+          const endTxt = end.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+          c.appendChild(el("div", "bb-acc-cap", (left ? left + (left === 1 ? " week" : " weeks") + " left" : "Completed") + " · ends " + endTxt));
+        } else {
+          c.appendChild(top);
+          c.appendChild(el("div", "bb-acc-status", "Onboarding"));
+        }
+        details(c, null, "Roadmap");
         grid.appendChild(c);
       }
       if (total > 0){
